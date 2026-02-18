@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker with Login</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px;color:white;transition:0.6s;}
+.dark{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);}
+.container{width:100%;max-width:450px;background:rgba(255,255,255,0.15);backdrop-filter:blur(20px);padding:20px;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.3);animation:fadeIn 0.8s ease;}
+h2{text-align:center;margin-bottom:10px}
+.quote{font-size:13px;text-align:center;margin-bottom:12px;opacity:0.9}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:none;outline:none;}
+button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:15px;cursor:pointer;font-weight:bold;background:linear-gradient(45deg,#ff9a9e,#fad0c4);color:#333;transition:0.4s;}
+button:hover{transform:scale(1.05);box-shadow:0 0 15px rgba(255,255,255,0.5);}
+.smallBtn{width:32%;font-size:12px;padding:8px;background:linear-gradient(45deg,#a1c4fd,#c2e9fb);}
+.filters{display:flex;justify-content:space-between;margin-top:10px;}
+table{width:100%;margin-top:12px;border-collapse:collapse;font-size:12px;}
+th,td{padding:6px;border-bottom:1px solid rgba(255,255,255,0.3);text-align:center;}
+.total{margin-top:10px;text-align:center;font-weight:bold;}
+.toggle{position:absolute;top:15px;right:20px;cursor:pointer;font-size:18px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+#loginScreen{width:100%;max-width:350px;}
+#loginScreen.hidden{display:none;}
+.hint{font-size:12px;color:#ddd;text-align:center;margin-top:5px;}
+</style>
+</head>
+
+<body>
+
+<div id="loginScreen" class="container">
+<h2>Login</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">🔑 Login</button>
+<div class="hint">Hint: username: temp , password: 1234</div>
+</div>
+
+<div id="mainApp" class="container" style="display:none;">
+<div class="toggle" onclick="toggleDark()">🌙</div>
+
+<h2>Expense Tracker Ultimate</h2>
+<div class="quote" id="dailyQuote"></div>
+
+<input type="number" id="income" placeholder="Enter Monthly Income">
+<input type="number" id="amount" placeholder="Expense Amount">
+<input type="text" id="category" placeholder="Category">
+
+<button onclick="addExpense()">✨ Add Expense</button>
+
+<div class="filters">
+<button class="smallBtn" onclick="filterMonth()">This Month</button>
+<button class="smallBtn" onclick="showAll()">All</button>
+<button class="smallBtn" onclick="exportCSV()">Export</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Amt</th><th>Cat</th><th>Date</th><th>X</th>
+</tr>
+</thead>
+<tbody id="expenseTable"></tbody>
+</table>
+
+<div class="total">
+Income: ₹ <span id="incomeDisplay">0</span><br>
+Expense: ₹ <span id="expenseDisplay">0</span><br>
+Balance: ₹ <span id="balanceDisplay">0</span>
+</div>
+
+<h3 style="text-align:center;margin-top:15px;">Charts</h3>
+<canvas id="barChart" height="150"></canvas>
+<canvas id="pieChart" height="150"></canvas>
+</div>
+
+<script>
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+let income = parseFloat(localStorage.getItem("income")) || 0;
+
+const quotes=[
+"Save today for a secure tomorrow.",
+"Track money, build freedom.",
+"Your budget is your power.",
+"Small savings create big wealth.",
+"Spend smart, live calm."
+];
+document.getElementById("dailyQuote").innerText = quotes[new Date().getDate()%quotes.length];
+
+function login(){
+let user=document.getElementById("username").value.trim();
+let pass=document.getElementById("password").value.trim();
+if(user==="temp" && pass==="1234"){
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("mainApp").style.display="block";
+display(expenses);
+}else{
+alert("Incorrect credentials");
+}
+}
+
+// ================= EXPENSE APP =================
+document.getElementById("income").value = income;
+document.getElementById("incomeDisplay").innerText = income;
+
+function addExpense(){
+let inc=document.getElementById("income").value.trim();
+let amt=document.getElementById("amount").value.trim();
+let cat=document.getElementById("category").value.trim();
+if(inc===""){ alert("Enter income"); return; }
+if(amt===""||cat===""){ alert("Enter expense details"); return; }
+
+income=parseFloat(inc);
+localStorage.setItem("income",income);
+
+let today=new Date().toISOString().split("T")[0];
+expenses.push({amount:parseFloat(amt),category:cat,date:today});
+localStorage.setItem("expenses",JSON.stringify(expenses));
+
+document.getElementById("amount").value="";
+document.getElementById("category").value="";
+display(expenses);
+}
+
+function deleteExpense(i){
+expenses.splice(i,1);
+localStorage.setItem("expenses",JSON.stringify(expenses));
+display(expenses);
+}
+
+function display(list){
+let table=document.getElementById("expenseTable");
+table.innerHTML="";
+let total=0;
+let catData={};
+list.forEach((e,i)=>{
+total+=e.amount;
+catData[e.category]=(catData[e.category]||0)+e.amount;
+table.innerHTML+=`<tr><td>${e.amount}</td><td>${e.category}</td><td>${e.date}</td>
+<td><button onclick="deleteExpense(${i})">X</button></td></tr>`;
+});
+document.getElementById("incomeDisplay").innerText=income;
+document.getElementById("expenseDisplay").innerText=total;
+document.getElementById("balanceDisplay").innerText=(income-total);
+
+updateBarChart(income,total);
+updatePieChart(catData);
+}
+
+function filterMonth(){
+let month=new Date().getMonth();
+display(expenses.filter(e=>new Date(e.date).getMonth()===month));
+}
+function showAll(){ display(expenses); }
+
+let barChart,pieChart;
+function updateBarChart(inc,exp){
+let ctx=document.getElementById("barChart");
+if(barChart) barChart.destroy();
+barChart=new Chart(ctx,{type:'bar',
+data:{labels:["Income","Expense"],datasets:[{data:[inc,exp],backgroundColor:["#00c9ff","#ff758c"]}]},
+options:{responsive:true,plugins:{legend:{display:false}}}});
+}
+function updatePieChart(data){
+let ctx=document.getElementById("pieChart");
+if(pieChart) pieChart.destroy();
+pieChart=new Chart(ctx,{type:'pie',
+data:{labels:Object.keys(data),datasets:[{data:Object.values(data),
+backgroundColor:['#66a6ff','#89f7fe','#a18cd1','#fbc2eb','#84fab0']}]}});
+}
+
+function exportCSV(){
+let csv="Amount,Category,Date\n";
+expenses.forEach(e=>csv+=`${e.amount},${e.category},${e.date}\n`);
+let blob=new Blob([csv],{type:"text/csv"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a"); a.href=url; a.download="expenses.csv"; a.click();
+}
+
+function toggleDark(){ document.body.classList.toggle("dark"); }
+</script>
+
+</body>
+</html>
