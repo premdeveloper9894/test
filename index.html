@@ -1,185 +1,301 @@
 <!DOCTYPE html>
-<html>
+<html lang="ta">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Expense Tracker with Login</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px;color:white;transition:0.6s;}
-.dark{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);}
-.container{width:100%;max-width:450px;background:rgba(255,255,255,0.15);backdrop-filter:blur(20px);padding:20px;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.3);animation:fadeIn 0.8s ease;}
-h2{text-align:center;margin-bottom:10px}
-.quote{font-size:13px;text-align:center;margin-bottom:12px;opacity:0.9}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:none;outline:none;}
-button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:15px;cursor:pointer;font-weight:bold;background:linear-gradient(45deg,#ff9a9e,#fad0c4);color:#333;transition:0.4s;}
-button:hover{transform:scale(1.05);box-shadow:0 0 15px rgba(255,255,255,0.5);}
-.smallBtn{width:32%;font-size:12px;padding:8px;background:linear-gradient(45deg,#a1c4fd,#c2e9fb);}
-.filters{display:flex;justify-content:space-between;margin-top:10px;}
-table{width:100%;margin-top:12px;border-collapse:collapse;font-size:12px;}
-th,td{padding:6px;border-bottom:1px solid rgba(255,255,255,0.3);text-align:center;}
-.total{margin-top:10px;text-align:center;font-weight:bold;}
-.toggle{position:absolute;top:15px;right:20px;cursor:pointer;font-size:18px;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-#loginScreen{width:100%;max-width:350px;}
-#loginScreen.hidden{display:none;}
-.hint{font-size:12px;color:#ddd;text-align:center;margin-top:5px;}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prem & Gayathri Pink Love 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Prem-Gayathri PINK LOVE THEME */
+            background: linear-gradient(135deg, 
+                #ff4081 0%, 
+                #f06292 20%, 
+                #f8bbd9 40%, 
+                #ffc1e3 60%, 
+                #fce4ec 80%, 
+                #f8bbd9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+        .quiz-container {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 420px;
+            max-height: 95vh;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(255,64,129,0.4);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 12vw, 3.5rem);
+            /* Rose Gold Pink Text */
+            background: linear-gradient(45deg, #ff80ab, #ff4081, #f06292);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(255,128,171,0.6);
+            line-height: 1.2;
+        }
+        .question {
+            background: rgba(255,255,255,0.3);
+            padding: 25px 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            color: #fff;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
+            font-weight: 600;
+            box-shadow: 0 12px 35px rgba(255,64,129,0.3);
+            line-height: 1.4;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .option {
+            /* Hot Pink A */
+            background: linear-gradient(45deg, #ff4081, #f50057);
+            color: white;
+            border: none;
+            padding: 22px 20px;
+            border-radius: 18px;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 12px 30px rgba(255,64,129,0.5);
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+        .option.b {
+            /* Blush Pink B */
+            background: linear-gradient(45deg, #f8bbd9, #f06292);
+            box-shadow: 0 12px 30px rgba(248,187,217,0.4);
+        }
+        .option:hover:not(.shaking) { 
+            transform: translateY(-4px); 
+            box-shadow: 0 18px 45px rgba(255,64,129,0.6); 
+        }
+        .option:active {
+            transform: scale(0.98);
+        }
+        .option.selected { 
+            /* Rose Gold Win */
+            background: linear-gradient(45deg, #ff80ab, #ff4081) !important; 
+            transform: scale(1.05); 
+            box-shadow: 0 20px 50px rgba(255,128,171,0.8);
+            animation: successPulse 1s ease-in-out;
+        }
+        .shake {
+            animation: shake 0.7s ease-in-out;
+        }
+        .success-message {
+            display: none;
+            background: linear-gradient(45deg, #ab47bc, #7b1fa2);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 600;
+            box-shadow: 0 15px 40px rgba(171,71,188,0.5);
+            animation: slideInUp 0.6s ease-out;
+            line-height: 1.4;
+        }
+        .submit-btn {
+            /* Pink Love Button */
+            background: linear-gradient(45deg, #f06292, #ec407a);
+            color: white;
+            border: none;
+            padding: 22px 35px;
+            border-radius: 35px;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 
+                0 20px 45px rgba(240,98,146,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            transition: all 0.3s;
+            display: none;
+            width: 100%;
+            min-height: 70px;
+            transform-style: preserve-3d;
+        }
+        .submit-btn:hover {
+            transform: translateY(-6px) rotateX(12deg);
+            box-shadow: 
+                0 30px 60px rgba(240,98,146,0.8),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 35px 25px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 25px;
+            color: #fff;
+            font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+            box-shadow: 0 20px 60px rgba(255,64,129,0.4);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-15px) rotate(-3deg); }
+            40% { transform: translateX(15px) rotate(3deg); }
+            60% { transform: translateX(-10px) rotate(-2deg); }
+            80% { transform: translateX(10px) rotate(2deg); }
+        }
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1.05); }
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .quiz-container { padding: 25px 20px; margin: 10px; border-radius: 20px; }
+        }
+    </style>
 </head>
-
 <body>
+    <div class="quiz-container">
+        <h1>Prem ➡️ Gayathri 💕</h1>
+        <div id="quiz"></div>
+        <div id="successMsg" class="success-message"></div>
+        <button class="submit-btn" onclick="nextQuestion()" id="submitBtn">
+            ✨ Next Question ➡️
+        </button>
+        <div id="result"></div>
+    </div>
 
-<div id="loginScreen" class="container">
-<h2>Login</h2>
-<input type="text" id="username" placeholder="Username">
-<input type="password" id="password" placeholder="Password">
-<button onclick="login()">🔑 Login</button>
-<div class="hint">Hint: username: temp , password: 1234</div>
-</div>
+    <script>
+        const questions = [
+            {
+                q: "1. Namma sandai podum pothu unna epadi samathanam panrathu?",
+                a: "A) chicken rise 🍗",
+                b: "B) Jolly ya iru 😊"
+            },
+            {
+                q: "2. Nee en kuda sandai potta ,naan epadi iruppa nu nenaikkire?",
+                a: "A) happy 😄",
+                b: "B) sad 😢"
+            },
+            {
+                q: "3. Naan vera oru ponna sight adikkattuma?",
+                a: "A) ok 👀",
+                b: "B) Not ok ❌"
+            },
+            {
+                q: "4. Naan vera oru ponnu kuda veliya polama?",
+                a: "A) double Ok ✅✅",
+                b: "B) no 🚫"
+            },
+            {
+                q: "5. Enakku neraiya girls friend irukkama?",
+                a: "A) Mm double ok Irukkalam 👯‍♀️",
+                b: "B) no 🙅‍♀️"
+            }
+        ];
 
-<div id="mainApp" class="container" style="display:none;">
-<div class="toggle" onclick="toggleDark()">🌙</div>
+        let currentQ = 0;
+        let score = 0;
 
-<h2>Expense Tracker Ultimate</h2>
-<div class="quote" id="dailyQuote"></div>
+        function loadQuestion() {
+            if (currentQ >= questions.length) {
+                showResult();
+                return;
+            }
+            const q = questions[currentQ];
+            document.getElementById('quiz').innerHTML = `
+                <div class="question">${q.q}</div>
+                <div class="options">
+                    <button class="option a" onclick="selectOption('a')">${q.a}</button>
+                    <button class="option b" onclick="selectOption('b')">${q.b}</button>
+                </div>
+            `;
+            document.getElementById('successMsg').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected', 'shake'));
+        }
 
-<input type="number" id="income" placeholder="Enter Monthly Income">
-<input type="number" id="amount" placeholder="Expense Amount">
-<input type="text" id="category" placeholder="Category">
+        function selectOption(choice) {
+            const aBtn = document.querySelector('.option.a');
+            const bBtn = document.querySelector('.option.b');
+            
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'shake');
+            });
 
-<button onclick="addExpense()">✨ Add Expense</button>
+            if (choice === 'a') {
+                aBtn.classList.add('selected');
+                score++;
+                document.getElementById('successMsg').innerHTML = '✅ Perfect choice Gayathri! Pink love approved! 💕😍';
+                document.getElementById('successMsg').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'block';
+            } else {
+                bBtn.classList.add('shake');
+                setTimeout(() => {
+                    bBtn.classList.remove('shake');
+                }, 700);
+                
+                setTimeout(() => {
+                    alert('❌ Ayyo Gayathri! B option no-no! 😜\nPink love kaga A mattum select pannu! 💕');
+                }, 250);
+            }
+        }
 
-<div class="filters">
-<button class="smallBtn" onclick="filterMonth()">This Month</button>
-<button class="smallBtn" onclick="showAll()">All</button>
-<button class="smallBtn" onclick="exportCSV()">Export</button>
-</div>
+        function nextQuestion() {
+            currentQ++;
+            loadQuestion();
+        }
 
-<table>
-<thead>
-<tr>
-<th>Amt</th><th>Cat</th><th>Date</th><th>X</th>
-</tr>
-</thead>
-<tbody id="expenseTable"></tbody>
-</table>
+        function showResult() {
+            document.getElementById('quiz').innerHTML = '';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('result').innerHTML = `
+                <h3 style="color: #ff4081; font-size: clamp(2.2rem, 9vw, 3.2rem); font-family: 'Dancing Script'; margin-bottom: 25px; text-shadow: 0 0 30px rgba(255,64,129,0.8);">
+                    Love you Gayathri Forever! 💕😍
+                </h3>
+                <div style="font-size: clamp(1.1rem, 4vw, 1.4rem); line-height: 1.6; margin-bottom: 30px; padding: 25px; background: rgba(255,255,255,0.2); border-radius: 20px; box-shadow: 0 15px 40px rgba(255,64,129,0.4);">
+                    <p><strong>Prem & Gayathri - Pink Love Story! 💕🔥</strong></p>
+                    <p>Chicken rice celebrate pannalam da! 🍗✨</p>
+                    <p>Nenjinile maari forever together! 💖</p>
+                    <p style="font-size: 1.4em; margin-top: 20px; color: #ff80ab;">Prem oda pink love 😘</p>
+                </div>
+                <button onclick="restart()" style="background: linear-gradient(45deg, #ff4081, #f50057); color: white; border: none; padding: 22px 35px; border-radius: 35px; font-size: clamp(1.1rem, 4vw, 1.3rem); cursor: pointer; box-shadow: 0 20px 50px rgba(255,64,129,0.7); min-height: 70px; width: 100%;">
+                    Naanum Love you Prem Forever! 🔄💕
+                </button>
+            `;
+            document.getElementById('result').style.display = 'block';
+        }
 
-<div class="total">
-Income: ₹ <span id="incomeDisplay">0</span><br>
-Expense: ₹ <span id="expenseDisplay">0</span><br>
-Balance: ₹ <span id="balanceDisplay">0</span>
-</div>
+        function restart() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('result').style.display = 'none';
+            loadQuestion();
+        }
 
-<h3 style="text-align:center;margin-top:15px;">Charts</h3>
-<canvas id="barChart" height="150"></canvas>
-<canvas id="pieChart" height="150"></canvas>
-</div>
-
-<script>
-let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
-let income = parseFloat(localStorage.getItem("income")) || 0;
-
-const quotes=[
-"Save today for a secure tomorrow.",
-"Track money, build freedom.",
-"Your budget is your power.",
-"Small savings create big wealth.",
-"Spend smart, live calm."
-];
-document.getElementById("dailyQuote").innerText = quotes[new Date().getDate()%quotes.length];
-
-function login(){
-let user=document.getElementById("username").value.trim();
-let pass=document.getElementById("password").value.trim();
-if(user==="temp" && pass==="1234"){
-document.getElementById("loginScreen").classList.add("hidden");
-document.getElementById("mainApp").style.display="block";
-display(expenses);
-}else{
-alert("Incorrect credentials");
-}
-}
-
-// ================= EXPENSE APP =================
-document.getElementById("income").value = income;
-document.getElementById("incomeDisplay").innerText = income;
-
-function addExpense(){
-let inc=document.getElementById("income").value.trim();
-let amt=document.getElementById("amount").value.trim();
-let cat=document.getElementById("category").value.trim();
-if(inc===""){ alert("Enter income"); return; }
-if(amt===""||cat===""){ alert("Enter expense details"); return; }
-
-income=parseFloat(inc);
-localStorage.setItem("income",income);
-
-let today=new Date().toISOString().split("T")[0];
-expenses.push({amount:parseFloat(amt),category:cat,date:today});
-localStorage.setItem("expenses",JSON.stringify(expenses));
-
-document.getElementById("amount").value="";
-document.getElementById("category").value="";
-display(expenses);
-}
-
-function deleteExpense(i){
-expenses.splice(i,1);
-localStorage.setItem("expenses",JSON.stringify(expenses));
-display(expenses);
-}
-
-function display(list){
-let table=document.getElementById("expenseTable");
-table.innerHTML="";
-let total=0;
-let catData={};
-list.forEach((e,i)=>{
-total+=e.amount;
-catData[e.category]=(catData[e.category]||0)+e.amount;
-table.innerHTML+=`<tr><td>${e.amount}</td><td>${e.category}</td><td>${e.date}</td>
-<td><button onclick="deleteExpense(${i})">X</button></td></tr>`;
-});
-document.getElementById("incomeDisplay").innerText=income;
-document.getElementById("expenseDisplay").innerText=total;
-document.getElementById("balanceDisplay").innerText=(income-total);
-
-updateBarChart(income,total);
-updatePieChart(catData);
-}
-
-function filterMonth(){
-let month=new Date().getMonth();
-display(expenses.filter(e=>new Date(e.date).getMonth()===month));
-}
-function showAll(){ display(expenses); }
-
-let barChart,pieChart;
-function updateBarChart(inc,exp){
-let ctx=document.getElementById("barChart");
-if(barChart) barChart.destroy();
-barChart=new Chart(ctx,{type:'bar',
-data:{labels:["Income","Expense"],datasets:[{data:[inc,exp],backgroundColor:["#00c9ff","#ff758c"]}]},
-options:{responsive:true,plugins:{legend:{display:false}}}});
-}
-function updatePieChart(data){
-let ctx=document.getElementById("pieChart");
-if(pieChart) pieChart.destroy();
-pieChart=new Chart(ctx,{type:'pie',
-data:{labels:Object.keys(data),datasets:[{data:Object.values(data),
-backgroundColor:['#66a6ff','#89f7fe','#a18cd1','#fbc2eb','#84fab0']}]}});
-}
-
-function exportCSV(){
-let csv="Amount,Category,Date\n";
-expenses.forEach(e=>csv+=`${e.amount},${e.category},${e.date}\n`);
-let blob=new Blob([csv],{type:"text/csv"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a"); a.href=url; a.download="expenses.csv"; a.click();
-}
-
-function toggleDark(){ document.body.classList.toggle("dark"); }
-</script>
-
+        loadQuestion();
+    </script>
 </body>
 </html>
